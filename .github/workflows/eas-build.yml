@@ -25,10 +25,24 @@ jobs:
         run: |
           echo "EXPO_PUBLIC_BIBLEHUB_API_KEY=${{ secrets.BIBLEHUB_API_KEY }}" > .env
 
+      - name: Check EXPO_TOKEN
+        id: expo
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::warning::EXPO_TOKEN secret is not configured; skipping EAS build."
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
       - name: Install EAS CLI
+        if: steps.expo.outputs.has_token == 'true'
         run: npm install --global eas-cli
 
       - name: Build APK (no wait)
+        if: steps.expo.outputs.has_token == 'true'
         run: eas build --platform android --profile preview --non-interactive --no-wait
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
