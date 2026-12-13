@@ -9,7 +9,8 @@ import {
   ActivityIndicator,
   Keyboard,
 } from 'react-native';
-import { useNavigation, NativeStackNavigationProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useApp } from '../context/AppContext';
 import { searchVerses } from '../services/bibleApi';
 import { SearchResult } from '../types';

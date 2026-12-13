@@ -7,7 +7,8 @@ import {
   ActivityIndicator,
   TouchableOpacity,
 } from 'react-native';
-import { useNavigation, useRoute, RouteProp, NativeStackNavigationProp } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useApp } from '../context/AppContext';
 import { getBooks, getChapter, getInterlinearVerse } from '../services/bibleApi';
 import { getCachedInterlinear, cacheInterlinear } from '../storage/interlinearStorage';

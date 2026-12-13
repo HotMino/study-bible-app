@@ -75,7 +75,7 @@ const WordTapHandler: React.FC<WordTapHandlerProps> = ({
                 style={[
                   styles.verseText,
                   { fontSize },
-                  underlined && { color: '#3498db' },
+                  underlined ? { color: '#3498db' } : undefined,
                 ]}
               >
                 {highlightColor ? (

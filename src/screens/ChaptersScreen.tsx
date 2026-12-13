@@ -7,7 +7,8 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import { useNavigation, useRoute, RouteProp, NativeStackNavigationProp } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { getBooks } from '../services/bibleApi';
 import { Book } from '../types';
 import { RootStackParamList } from '../navigation/AppNavigator';
